@@ -1,0 +1,22 @@
+# Django
+*.pyc
+*__pycache__/
+db.sqlite3
+migrations/
+
+# Environnements virtuels
+venv/
+env/
+.venv/
+
+# Fichiers sensibles
+.env
+.secrets
+*.key
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

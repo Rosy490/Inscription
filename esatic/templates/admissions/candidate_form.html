@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Inscription — ESATIC{% endblock %}
+{% block content %}
+
+
+<div class="card">
+  <h2>Formulaire d'inscription</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="grid">
+      {{ form.non_field_errors }}
+      {% for field in form %}
+      <div class="form-group">
+        <label>{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+        {{ field }}
+        {% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<div class="error">{{ error }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <br/>
+    <button type="submit" class="btn">Valider mon inscription</button>
+  </form>
+<br/>
+  <button> <a href="http://127.0.0.1:8000/">retour</a> </button>
+</div>
+{% endblock %}

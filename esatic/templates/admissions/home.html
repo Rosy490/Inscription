@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}SITE D'inscription ESATIC{% endblock %}
+{% block content %}
+<div class="card">
+
+<link rel="stylesheet" type="text/css" href="home.css">
+
+  <center> <h2>Bienvenue</h2> 
+
+  <p>Cette plateforme permet l'inscription en ligne aux concours d'entrée de l'ESATIC.</p>
+  </center>
+  <center>
+  
+    <h3>Remplissez vos informations</h3>
+    <h3>Téléversez vos justificatifs scannés</h3>
+    <h3>Générez un reçu à imprimer confirmant votre inscription</h3>
+
+  </center>
+  <a class="btn" href="{% url 'apply' %}">Commencer l'inscription</a>
+</div>
+{% endblock %}

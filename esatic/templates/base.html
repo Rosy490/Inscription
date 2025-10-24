@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <center>
+  <title>{% block title %}Site d'inscription ESATIC{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <style>
+    @media print {
+      .no-print { display:none !important; }
+      .print-only { display:block !important; }
+      body { margin: 0; }
+      .card { box-shadow: none !important; border: none !important; }
+    }
+     body{background-color:  Lavender;}
+     img {
+  width: 500px; 
+  height: auto; 
+}
+.logo{
+  width: 800px; 
+  height: 320px;
+}
+    
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-bar">
+    <div class="brand-wrap">
+      <img class="logo" src="{% static 'img/slide.jpg' %}" alt="ESATIC"> <br/>
+     
+     
+    </div>
+    <nav class="main-nav">
+       <span class="brand-text">Site d'inscription ESATIC</span>
+    
+    </nav>
+  </div>
+</header>
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+
+    <img class="logo" src="{% static 'img/img.png' %}" > <br/>
+<footer class="footer">
+  <div class="container">
+    <small>&copy; {{ now|date:"Y" }} Site de l'ESATIC.</small>
+  </div>
+</footer>
+</body>
+</html>

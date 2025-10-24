@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Reçu — {{ candidate.application_number }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="no-print" style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Reçu d'inscription</h2>
+    <button class="btn" onclick="window.print()">Imprimer</button>
+  </div>
+  <hr class="no-print">
+  <div class="receipt">
+    <div class="receipt-header">
+      <div>
+        <h3>ESATIC — Concours d'entrée</h3>
+        <p><strong>Numéro de dossier :</strong> {{ candidate.application_number }}</p>
+        <p><strong>Date :</strong> {{ candidate.date_inscription|date:"d/m/Y H:i" }}</p>
+      </div>
+      <div class="photo">
+        {% if candidate.photo %}
+          <img src="{{ candidate.photo.url }}" alt="Photo du candidat">
+        {% else %}
+          <div class="placeholder">Photo</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <h4>Identité</h4>
+    <table class="table">
+      <tr><th>Nom</th><td>{{ candidate.nom }}</td></tr>
+      <tr><th>Prénoms</th><td>{{ candidate.prenoms }}</td></tr>
+      <tr><th>Email</th><td>{{ candidate.email }}</td></tr>
+      <tr><th>Téléphone</th><td>{{ candidate.telephone }}</td></tr>
+      <tr><th>Date et lieu de naissance</th><td>{{ candidate.date_naissance }} à {{ candidate.lieu_naissance }}</td></tr>
+    </table>
+
+    <h4>Parcours</h4>
+    <table class="table">
+      <tr><th>Niveau d'études</th><td>{{ candidate.get_niveau_etudes_display }}</td></tr>
+      <tr><th>Établissement d'origine</th><td>{{ candidate.etablissement_origine }}</td></tr>
+      <tr><th>Concours souhaité</th><td>{{ candidate.get_concours_souhaite_display }}</td></tr>
+    </table>
+
+    <h4>Justificatifs fournis</h4>
+    <p>
+      <h2>Extrait de naissance  {% if candidate.extrait_naissance %}<a href="{{ candidate.extrait_naissance.url }}"></a>{% else %}—{% endif %}</h2> 
+      <h2>Certificat {% if candidate.certificat %}<a href="{{ candidate.certificat.url }}"></a>{% else %}—{% endif %}</h2>
+      <h2>Lettre de motivation  {% if candidate.lettre_motivation %}<a href="{{ candidate.lettre_motivation.url }}"></a>{% else %}—{% endif %}</h2>
+       <h2>Diplôme  {% if candidate.diplome %}<a href="{{ candidate.diplome.url }}"></a>{% else %}—{% endif %}</h2>
+    </p>
+
+    <p class="note">Ce reçu confirme l'enregistrement de votre dossier. Conservez-le et présentez-le lors des étapes ultérieures.</p>
+  </div>
+</div>
+{% endblock %}
